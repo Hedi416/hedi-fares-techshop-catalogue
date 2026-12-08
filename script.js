@@ -73,4 +73,11 @@ function ajouterAuPanier(bouton) {
   }, 1000);
 }
 
+// Formulaire de contact : message de confirmation (sans envoi réel)
+document.getElementById("formulaire-contact").addEventListener("submit", function (evenement) {
+  evenement.preventDefault();
+  document.getElementById("message-contact").textContent = "Merci ! Votre message a bien été envoyé.";
+  evenement.target.reset();
+});
+
 chargerProduits();

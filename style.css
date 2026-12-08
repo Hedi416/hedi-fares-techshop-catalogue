@@ -1,3 +1,9 @@
+/* Défilement fluide vers les sections du menu */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 70px;
+}
+
 .grille-produits {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

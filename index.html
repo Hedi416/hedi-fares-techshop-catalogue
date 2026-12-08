@@ -22,8 +22,8 @@
         <div class="collapse navbar-collapse" id="menu">
           <ul class="navbar-nav ms-auto">
             <li class="nav-item"><a class="nav-link active" href="#catalogue">Catalogue</a></li>
-            <li class="nav-item"><a class="nav-link" href="#">Promotions</a></li>
-            <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+            <li class="nav-item"><a class="nav-link" href="#promotions">Promotions</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
             <li class="nav-item"><span class="nav-link">🛍️ Panier : <span id="compteur-panier" class="badge bg-success">0</span></span></li>
           </ul>
         </div>
@@ -36,6 +36,23 @@
     <h1 class="mb-4 text-center">Notre catalogue</h1>
    
     <div id="liste-produits" class="grille-produits"></div>
+    <!-- Section Promotions -->
+    <section id="promotions" class="mt-5 text-center">
+      <h2 class="mb-3">Promotions</h2>
+      <p class="text-muted">Aucune promotion en ce moment. Revenez bientôt !</p>
+    </section>
+
+    <!-- Section Contact -->
+    <section id="contact" class="mt-5">
+      <h2 class="mb-3 text-center">Contact</h2>
+      <form id="formulaire-contact" class="mx-auto" style="max-width: 500px;">
+        <input type="text" class="form-control mb-3" placeholder="Votre nom" required>
+        <input type="email" class="form-control mb-3" placeholder="Votre email" required>
+        <textarea class="form-control mb-3" rows="4" placeholder="Votre message" required></textarea>
+        <button type="submit" class="btn btn-primary w-100">Envoyer</button>
+        <p id="message-contact" class="text-success text-center mt-3"></p>
+      </form>
+    </section>
   </main>
 
   
