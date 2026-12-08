@@ -51,7 +51,7 @@ function afficherCatalogue(produits) {
     const bouton = colonne.querySelector("button");
     if (!enRupture) {
       bouton.addEventListener("click", function () {
-        ajouterAuPanier(bouton);
+        ajouterAuPanier(produit, bouton);
       });
     }
 
@@ -59,18 +59,65 @@ function afficherCatalogue(produits) {
   });
 }
 
-// Nombre d'articles ajoutés au panier
-let nombreArticles = 0;
+// Panier : liste de { produit, quantite }
+let panier = [];
 
-// Incrémente le compteur du panier et donne un retour visuel sur le bouton
-function ajouterAuPanier(bouton) {
-  nombreArticles++;
-  document.getElementById("compteur-panier").textContent = nombreArticles;
+// Ajoute un produit au panier (dans la limite du stock) et donne un retour visuel
+function ajouterAuPanier(produit, bouton) {
+  const ligne = panier.find(function (l) { return l.produit.id === produit.id; });
+
+  if (ligne) {
+    if (ligne.quantite < produit.stock) {
+      ligne.quantite++;
+    }
+  } else {
+    panier.push({ produit: produit, quantite: 1 });
+  }
+  afficherPanier();
 
   bouton.textContent = "Ajouté ✓";
   setTimeout(function () {
     bouton.textContent = "Ajouter";
   }, 1000);
+}
+
+// Supprime complètement un article du panier
+function supprimerDuPanier(idProduit) {
+  panier = panier.filter(function (l) { return l.produit.id !== idProduit; });
+  afficherPanier();
+}
+
+// Met à jour la liste du panier, le compteur et le total
+function afficherPanier() {
+  const liste = document.getElementById("liste-panier");
+  liste.innerHTML = "";
+
+  let total = 0;
+  let nombreArticles = 0;
+
+  if (panier.length === 0) {
+    liste.innerHTML = '<li class="list-group-item text-muted">Votre panier est vide.</li>';
+  }
+
+  panier.forEach(function (ligne) {
+    total += ligne.produit.prix * ligne.quantite;
+    nombreArticles += ligne.quantite;
+
+    const element = document.createElement("li");
+    element.className = "list-group-item d-flex justify-content-between align-items-center";
+    element.innerHTML = `
+      <span>${ligne.produit.nom} × ${ligne.quantite}<br>
+        <small>${(ligne.produit.prix * ligne.quantite).toFixed(2)} DT</small></span>
+      <button class="btn btn-sm btn-outline-danger">Supprimer</button>
+    `;
+    element.querySelector("button").addEventListener("click", function () {
+      supprimerDuPanier(ligne.produit.id);
+    });
+    liste.appendChild(element);
+  });
+
+  document.getElementById("compteur-panier").textContent = nombreArticles;
+  document.getElementById("total-panier").textContent = total.toFixed(2);
 }
 
 // Formulaire de contact : message de confirmation (sans envoi réel)
@@ -80,4 +127,5 @@ document.getElementById("formulaire-contact").addEventListener("submit", functio
   evenement.target.reset();
 });
 
+afficherPanier();
 chargerProduits();
