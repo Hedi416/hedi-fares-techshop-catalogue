@@ -47,8 +47,30 @@ function afficherCatalogue(produits) {
       </article>
     `;
 
+    // Bouton « Ajouter » actif uniquement si le produit est en stock
+    const bouton = colonne.querySelector("button");
+    if (!enRupture) {
+      bouton.addEventListener("click", function () {
+        ajouterAuPanier(bouton);
+      });
+    }
+
     liste.appendChild(colonne);
   });
+}
+
+// Nombre d'articles ajoutés au panier
+let nombreArticles = 0;
+
+// Incrémente le compteur du panier et donne un retour visuel sur le bouton
+function ajouterAuPanier(bouton) {
+  nombreArticles++;
+  document.getElementById("compteur-panier").textContent = nombreArticles;
+
+  bouton.textContent = "Ajouté ✓";
+  setTimeout(function () {
+    bouton.textContent = "Ajouter";
+  }, 1000);
 }
 
 chargerProduits();
