@@ -1,0 +1,54 @@
+// Image affichée si le fichier image est introuvable
+const imageParDefaut =
+  "data:image/svg+xml;utf8," +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200">' +
+    '<rect width="100%" height="100%" fill="#e0e0e0"/>' +
+    '<text x="50%" y="50%" text-anchor="middle" fill="#888" font-size="20" ' +
+    'font-family="Arial">Image indisponible</text></svg>'
+  );
+
+const produitsSecours = [
+  { id: 1, nom: "Casque Bluetooth", prix: 59.9, categorie: "audio", stock: 12, image: "casque.jpg" },
+  { id: 2, nom: "Clavier mécanique", prix: 89.0, categorie: "informatique", stock: 0, image: "clavier.jpg" },
+  { id: 3, nom: "Souris sans fil", prix: 24.5, categorie: "informatique", stock: 30, image: "souris.jpg" }
+];
+
+async function chargerProduits() {
+  try {
+    const reponse = await fetch("produits.json");
+    const donnees = await reponse.json();
+    afficherCatalogue(donnees.produits);
+  } catch (erreur) {
+    console.warn("fetch() impossible, utilisation des données de secours :", erreur);
+    afficherCatalogue(produitsSecours);
+  }
+}
+
+function afficherCatalogue(produits) {
+  const liste = document.getElementById("liste-produits");
+  liste.innerHTML = "";
+
+  produits.forEach(function (produit) {
+    const enRupture = produit.stock === 0;
+
+    const colonne = document.createElement("div");
+
+    colonne.innerHTML = `
+      <article class="card carte h-100 text-center">
+        <img src="${produit.image}" class="card-img-top" alt="${produit.nom}"
+             onerror="this.onerror=null; this.src='${imageParDefaut}'">
+        <div class="card-body d-flex flex-column">
+          <h2 class="card-title h5">${produit.nom}</h2>
+          <p class="prix">${produit.prix.toFixed(2)} DT</p>
+          ${enRupture ? '<span class="badge bg-danger mb-3 align-self-center">Rupture de stock</span>' : ""}
+          <button class="btn btn-success mt-auto" ${enRupture ? "disabled" : ""}>Ajouter</button>
+        </div>
+      </article>
+    `;
+
+    liste.appendChild(colonne);
+  });
+}
+
+chargerProduits();

@@ -1,0 +1,7 @@
+{
+  "produits": [
+    { "id": 1, "nom": "Casque Bluetooth", "prix": 59.9, "categorie": "audio", "stock": 12, "image": "casque.jpg" },
+    { "id": 2, "nom": "Clavier mécanique", "prix": 89.0, "categorie": "informatique", "stock": 0, "image": "clavier.jpg" },
+    { "id": 3, "nom": "Souris sans fil", "prix": 24.5, "categorie": "informatique", "stock": 30, "image": "souris.jpg" }
+  ]
+}
